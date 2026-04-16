@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Карта знаний: Деление десятичных дробей</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1a472a 0%, #0e2a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 1200px;
+            background: #fef7e0;
+            border-radius: 72px 72px 48px 48px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        .page {
+            padding: 20px 28px 35px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Приветствие */
+        .welcome-card {
+            text-align: center;
+            background: #fff2cf;
+            border-radius: 60px;
+            padding: 20px 20px 35px;
+        }
+
+        .game-title {
+            font-size: 3rem;
+            color: #d94f1a;
+            text-shadow: 4px 4px 0 #ffcd94;
+            margin: 0;
+        }
+
+        .btn-start {
+            background: #4c9f70;
+            border: none;
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 12px 32px;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #2a5e3f;
+            transition: 0.07s linear;
+            margin-top: 20px;
+            font-family: inherit;
+        }
+
+        .btn-start:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #2a5e3f;
+        }
+
+        /* Основная игра */
+        .map-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            background: #ffecb3;
+            padding: 12px 25px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .timer-box {
+            background: #2d2f36;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #f2ffb0;
+            font-family: monospace;
+            font-size: 1.7rem;
+            font-weight: bold;
+        }
+
+        .score {
+            background: #cea86b;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        .map-area {
+            background: #d9c48b;
+            border-radius: 55px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 0 3px #fff0bf;
+        }
+
+        .map-image {
+            width: 100%;
+            background: #b3a16b;
+            border-radius: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            min-height: 220px;
+        }
+
+        .map-image img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 30px;
+            box-shadow: 0 6px 12px black;
+            object-fit: contain;
+        }
+
+        .quest-card {
+            background: #fffae9;
+            border-radius: 55px;
+            padding: 20px 25px;
+            margin: 15px 0;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .task-image-area {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .task-image-area img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 35px;
+            border: 4px solid #ffcd7e;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .input-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .answer-input {
+            flex: 3;
+            padding: 14px 20px;
+            font-size: 1.3rem;
+            border-radius: 60px;
+            border: 2px solid #bc9a5a;
+            background: white;
+            font-family: monospace;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .check-btn {
+            background: #2f855a;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 12px 28px;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 4px 0 #1c553a;
+        }
+
+        .check-btn:active {
+            transform: translateY(2px);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            font-size: 1.2rem;
+            border-radius: 28px;
+            background: #e7dbbd;
+            text-align: center;
+        }
+
+        .next-btn {
+            background: #f0a14e;
+            border: none;
+            font-size: 1.3rem;
+            padding: 10px 32px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .progress {
+            font-weight: bold;
+            background: #c9aa6b;
+            padding: 8px 20px;
+            border-radius: 32px;
+            display: inline-block;
+        }
+
+        /* Завершение */
+        .completion-card {
+            text-align: center;
+            background: #e2f0d3;
+            border-radius: 70px;
+            padding: 30px;
+        }
+
+        .congrats {
+            font-size: 2.5rem;
+            color: #c0392b;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="game-container" id="gameRoot">
+    <!-- ПРИВЕТСТВИЕ -->
+    <div id="welcomePage" class="page">
+        <div class="welcome-card">
+            <div class="game-title">🗺️ Дробный поход 🧮</div>
+            <div style="font-size:1.2rem; margin:25px 0;">
+                Ты — искатель знаний! Пройди по карте, реши все задания.<br>
+                У тебя 30 минут. Каждый верный ответ открывает следующий этап.<br>
+                📝 Вводи ответ числом (десятичная дробь, например: 3.5 или 0.2)
+            </div>
+            <button class="btn-start" id="startGameBtn">🚀 НАЧАТЬ ПУТЕШЕСТВИЕ 🗺️</button>
+        </div>
+    </div>
+
+    <!-- ОСНОВНАЯ ИГРА -->
+    <div id="gamePage" class="page hidden">
+        <div class="map-header">
+            <div class="progress" id="questCounter">Задание 1 / ?</div>
+            <div class="timer-box">⏱️ <span id="timerDisplay">30:00</span></div>
+            <div class="score">⭐ Решено: <span id="scoreSpan">0</span></div>
+        </div>
+        <div class="map-area">
+            <div class="map-image">
+                <img id="locationImg" src="" alt="Карта локации">
+            </div>
+        </div>
+        <div class="quest-card">
+            <div class="task-image-area">
+                <img id="taskImg" src="" alt="Задание">
+            </div>
+            <div class="input-area">
+                <input type="text" id="answerInput" class="answer-input" placeholder="Введите ответ (число)" autocomplete="off">
+                <button id="checkAnswerBtn" class="check-btn">✅ ПРОВЕРИТЬ</button>
+            </div>
+            <div id="feedbackMsg" class="feedback">✨ Введи ответ и нажми "Проверить"</div>
+            <button id="nextQuestBtn" class="next-btn" style="display: none;">➡️ ДАЛЕЕ →</button>
+        </div>
+        <footer>⚡ Десятичные дроби: 0.5, 2.25 — вводите через точку</footer>
+    </div>
+
+    <!-- ЗАВЕРШЕНИЕ -->
+    <div id="completionPage" class="page hidden">
+        <div class="completion-card">
+            <div class="congrats">🎉 ПОЗДРАВЛЯЕМ! 🎉</div>
+            <div style="font-size: 2rem; margin: 15px;">🏆 Вы прошли всю карту!</div>
+            <div style="font-size:1.5rem;">
+                Вы решили все задания по делению десятичных дробей.<br>
+                Ваш счёт: <span id="finalScoreSpan">0</span> ⭐<br>
+                ⏱️ Оставшееся время: <span id="finalTimeSpan">--</span>
+            </div>
+            <button id="restartBtn" class="btn-start" style="background:#e67e22;">🔁 Сыграть снова</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // ★★★ СЮДА ВСТАВЛЯЙТЕ СВОИ ЗАДАНИЯ (КАРТИНКИ И ОТВЕТЫ) ★★★
+    // ============================================================
+    // Каждый объект в массиве — это одно задание.
+    // Поля:
+    //   taskImage   -> ПУТЬ К КАРТИНКЕ САМОГО ЗАДАНИЯ (то, что видит ученик)
+    //   locationImage -> ПУТЬ К КАРТИНКЕ ЛОКАЦИИ (карта, фон этапа)
+    //   answer      -> ПРАВИЛЬНЫЙ ОТВЕТ (число, например 4.5 или 7)
+    //   hint        -> подсказка (необязательно, но полезно)
+    //
+    // Пример: (раскомментируйте и замените на свои данные)
+    // {
+    //   taskImage: "images/zadanie1.png",
+    //   locationImage: "images/location1.jpg",
+    //   answer: 12.6,
+    //   hint: "Перенеси запятую и раздели как обычно"
+    // },
+    // ============================================================
+
+    const questions = [
+        // ⬇️⬇️⬇️ ПЕРВОЕ ЗАДАНИЕ ⬇️⬇️⬇️
+        {
+            taskImage: "lalala.png",        // <--- сюда путь к картинке задания №1
+            locationImage: "локация_1.jpg",          // <--- картинка локации (карта)
+            answer: 5,                              // <--- правильный ответ (число)
+            hint: "Подсказка для первого задания"
+        },
+        // ⬇️⬇️⬇️ ВТОРОЕ ЗАДАНИЕ ⬇️⬇️⬇️
+        {
+            taskImage: "ваша_картинка_2.png",
+            locationImage: "локация_2.jpg",
+            answer: 0,
+            hint: "Подсказка для второго"
+        },
+        // ⬇️⬇️⬇️ ТРЕТЬЕ ЗАДАНИЕ ⬇️⬇️⬇️
+        {
+            taskImage: "ваша_картинка_3.png",
+            locationImage: "локация_3.jpg",
+            answer: 0,
+            hint: "Подсказка для третьего"
+        },
+        // ⬇️⬇️⬇️ ЧЕТВЁРТОЕ ЗАДАНИЕ ⬇️⬇️⬇️
+        {
+            taskImage: "ваша_картинка_4.png",
+            locationImage: "локация_4.jpg",
+            answer: 0,
+            hint: "Подсказка для четвёртого"
+        },
+        // ⬇️⬇️⬇️ ПЯТОЕ ЗАДАНИЕ (можно добавить больше или удалить) ⬇️⬇️⬇️
+        {
+            taskImage: "ваша_картинка_5.png",
+            locationImage: "локация_5.jpg",
+            answer: 0,
+            hint: "Подсказка для пятого"
+        }
+        // ★ Добавьте или удалите задания — игра сама подстроит количество ★
+    ];
+
+    // ========== ВНИМАНИЕ! Если картинок меньше, удалите лишние объекты ==========
+    // ========== Если нужно больше — скопируйте блок с запятой в конце ==========
+
+
+    // ----------------------------------------------------------------------
+    // ДАЛЬШЕ НИЧЕГО МЕНЯТЬ НЕ НУЖНО — ВСЁ РАБОТАЕТ АВТОМАТИЧЕСКИ
+    // ----------------------------------------------------------------------
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let gameActive = true;
+    let timerSeconds = 30 * 60;
+    let timerInterval = null;
+    let gameFinished = false;
+
+    // DOM элементы
+    const welcomePage = document.getElementById('welcomePage');
+    const gamePage = document.getElementById('gamePage');
+    const completionPage = document.getElementById('completionPage');
+    const startBtn = document.getElementById('startGameBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const checkBtn = document.getElementById('checkAnswerBtn');
+    const nextBtn = document.getElementById('nextQuestBtn');
+    const answerInput = document.getElementById('answerInput');
+    const feedbackDiv = document.getElementById('feedbackMsg');
+    const questCounterSpan = document.getElementById('questCounter');
+    const scoreSpan = document.getElementById('scoreSpan');
+    const timerDisplaySpan = document.getElementById('timerDisplay');
+    const locationImg = document.getElementById('locationImg');
+    const taskImg = document.getElementById('taskImg');
+    const finalScoreSpan = document.getElementById('finalScoreSpan');
+    const finalTimeSpan = document.getElementById('finalTimeSpan');
+
+    function formatTime(sec) {
+        let mins = Math.floor(sec / 60);
+        let remainSec = sec % 60;
+        return `${mins.toString().padStart(2, '0')}:${remainSec.toString().padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+        timerDisplaySpan.innerText = formatTime(timerSeconds);
+    }
+
+    function stopTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    function startTimer() {
+        if (timerInterval) stopTimer();
+        timerInterval = setInterval(() => {
+            if (!gameActive) return;
+            if (timerSeconds <= 1) {
+                timerSeconds = 0;
+                updateTimerUI();
+                stopTimer();
+                gameActive = false;
+                if (!gameFinished) {
+                    gameFinished = true;
+                    finalScoreSpan.innerText = score;
+                    finalTimeSpan.innerText = formatTime(timerSeconds) + " (время вышло)";
+                    gamePage.classList.add('hidden');
+                    completionPage.classList.remove('hidden');
+                }
+            } else {
+                timerSeconds--;
+                updateTimerUI();
+            }
+        }, 1000);
+    }
+
+    function loadCurrentQuest() {
+        if (!gameActive) return;
+        const q = questions[currentIndex];
+        if (!q) return;
+        // Устанавливаем картинки
+        taskImg.src = q.taskImage;
+        taskImg.alt = "Задание";
+        locationImg.src = q.locationImage;
+        locationImg.alt = "Локация";
+        questCounterSpan.innerText = `Задание ${currentIndex+1} / ${questions.length}`;
+        answerInput.value = '';
+        feedbackDiv.innerHTML = '📝 Введи ответ и нажми "Проверить"';
+        feedbackDiv.style.background = "#e7dbbd";
+        answered = false;
+        nextBtn.style.display = 'none';
+        checkBtn.disabled = false;
+        answerInput.disabled = false;
+        answerInput.focus();
+
+        // Если это последнее задание, меняем текст кнопки "Далее" на финиш
+        if (currentIndex + 1 === questions.length) {
+            nextBtn.innerText = "🏁 ЗАВЕРШИТЬ 🏁";
+        } else {
+            nextBtn.innerText = "➡️ ДАЛЕЕ →";
+        }
+    }
+
+    function checkAnswer() {
+        if (!gameActive) {
+            feedbackDiv.innerHTML = "⏰ Игра уже завершена.";
+            return;
+        }
+        if (answered) {
+            feedbackDiv.innerHTML = "✅ Ты уже ответил правильно! Жми 'ДАЛЕЕ'.";
+            return;
+        }
+        const q = questions[currentIndex];
+        let raw = answerInput.value.trim().replace(',', '.');
+        let userNum = parseFloat(raw);
+        if (isNaN(userNum)) {
+            feedbackDiv.innerHTML = "❌ Введи число (десятичную дробь через точку). Пример: 4.5";
+            return;
+        }
+        if (Math.abs(userNum - q.answer) < 0.0001) {
+            // Верно!
+            answered = true;
+            score++;
+            scoreSpan.innerText = score;
+            feedbackDiv.innerHTML = `🎉 ПРАВИЛЬНО! Молодец! 🎉 ${q.hint ? 'Подсказка: ' + q.hint : ''}`;
+            feedbackDiv.style.background = "#c8e6b5";
+            checkBtn.disabled = true;
+            answerInput.disabled = true;
+            nextBtn.style.display = 'inline-block';
+        } else {
+            feedbackDiv.innerHTML = `❌ Неверно. Правильный ответ: ${q.answer}. ${q.hint ? 'Подсказка: ' + q.hint : ''}`;
+            feedbackDiv.style.background = "#ffcd94";
+            answerInput.value = '';
+            answerInput.focus();
+        }
+    }
+
+    function nextQuest() {
+        if (!gameActive) return;
+        if (!answered) {
+            feedbackDiv.innerHTML = "⚠️ Сначала ответь правильно на текущее задание!";
+            return;
+        }
+        if (currentIndex + 1 < questions.length) {
+            currentIndex++;
+            loadCurrentQuest();
+        } else {
+            // ФИНИШ! Победа
+            gameActive = false;
+            stopTimer();
+            gameFinished = true;
+            finalScoreSpan.innerText = score;
+            finalTimeSpan.innerText = formatTime(timerSeconds);
+            gamePage.classList.add('hidden');
+            completionPage.classList.remove('hidden');
+        }
+    }
+
+    function startNewGame() {
+        stopTimer();
+        currentIndex = 0;
+        score = 0;
+        answered = false;
+        gameActive = true;
+        gameFinished = false;
+        timerSeconds = 30 * 60;
+        updateTimerUI();
+        scoreSpan.innerText = "0";
+        loadCurrentQuest();
+        startTimer();
+        welcomePage.classList.add('hidden');
+        gamePage.classList.remove('hidden');
+        completionPage.classList.add('hidden');
+    }
+
+    function restartGame() {
+        startNewGame();
+    }
+
+    startBtn.addEventListener('click', startNewGame);
+    restartBtn.addEventListener('click', restartGame);
+    checkBtn.addEventListener('click', checkAnswer);
+    nextBtn.addEventListener('click', nextQuest);
+    answerInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !answered && gameActive) {
+            checkAnswer();
+        }
+    });
+
+    // Проверка: если массив questions пуст, покажем предупреждение
+    if (questions.length === 0) {
+        document.body.innerHTML = "<div style='background:red;color:white;padding:20px;'>Ошибка: вы не добавили ни одного задания! Откройте код и найдите массив questions, вставьте свои картинки и ответы.</div>";
+    } else {
+        // Предзагрузка (просто чтобы консоль не ругалась на пустые src)
+        console.log("Готово! Замените в массиве questions пути на свои картинки и укажите правильные ответы.");
+    }
+</script>
+</body>
+</html>
